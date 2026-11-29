@@ -1,18 +1,18 @@
 schema_version: "1"
 
 identity:
-  id: "@omadia/plugin-llm-anthropic"
+  id: "@idaria/plugin-llm-anthropic"
   name: "Anthropic (Claude) LLM Provider"
-  version: "0.4.0"
+  version: "0.5.0"
   # Model plugin (kind `model`): only the kernel's model gateway calls it. The provider
   # is contributed declaratively via the `llm_provider` block below.
   kind: "model"
   domain: "llm.provider.anthropic"
-  description: "Macht Anthropic (Claude) als admin-wählbaren LLM-Provider in omadia verfügbar — über die native Anthropic-Messages-API. Deklarativer Provider — wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code."
+  description: "Macht Anthropic (Claude) als admin-wählbaren LLM-Provider in idaria verfügbar — über die native Anthropic-Messages-API. Deklarativer Provider — wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code."
   authors:
     - name: "byte5 GmbH"
-      email: "info@omadia.ai"
-      url: "https://omadia.ai"
+      email: "info@idaria.ai"
+      url: "https://idaria.ai"
   license: "MIT"
   categories:
     - "llm-provider"
@@ -47,7 +47,7 @@ llm_provider:
       - "^claude-"
     # Mythos: access-program only. Fable is offered — its one breaking request
     # difference (forced tool_choice -> 400, shared with Opus 5.5) is degraded
-    # to `auto` in the core Anthropic adapter (omadia #1157). claude-3-* /
+    # to `auto` in the core Anthropic adapter (idaria #1157). claude-3-* /
     # claude-2* / claude-instant: retired families.
     exclude:
       - "mythos"
@@ -98,7 +98,7 @@ llm_provider:
       aliases: ["opus"]
       # Declared only where the vendor documents the knob; Haiku uses
       # `budget_tokens` instead. Mirrors the bundled built-in descriptor in
-      # the omadia core repo (middleware/src/platform/builtinLlmProviders.ts).
+      # the idaria core repo (middleware/src/platform/builtinLlmProviders.ts).
       effort_levels: ["low", "medium", "high", "xhigh"]
       effort_default: "high"
     - id: "anthropic:claude-sonnet-5"

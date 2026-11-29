@@ -1,6 +1,6 @@
 /**
  * Validates manifest.yaml's `llm_provider` block against the same invariants
- * the omadia core model registry enforces, so the plugin can't ship a manifest
+ * the idaria core model registry enforces, so the plugin can't ship a manifest
  * that core would reject at load.
  */
 import assert from 'node:assert/strict';
@@ -218,7 +218,7 @@ test('effort defaults belong to effort levels and max is never an effort level',
   }
 });
 
-// omadia #1157 — Fable is discoverable, Mythos stays excluded (access-program
+// idaria #1157 — Fable is discoverable, Mythos stays excluded (access-program
 // only), and the Fable rule sorts after Opus: rule order is the class-default
 // preference, so `Auto`/`opus` must keep resolving to Opus, not the pricier Fable.
 function isDiscovered(modelId: string): boolean {
