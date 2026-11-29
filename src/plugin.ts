@@ -1,5 +1,5 @@
 /**
- * @omadia/plugin-llm-anthropic — entry point.
+ * @idaria/plugin-llm-anthropic — entry point.
  *
  * Anthropic (Claude) speaks the native Anthropic Messages API, so it needs NO
  * runtime provider code: the kernel reads the `llm_provider` block from this
@@ -12,7 +12,7 @@
  * already live by the time we get here. The operator supplies the API key via
  * the admin Providers page (vault key `provider:anthropic/api_key`).
  */
-import type { PluginContext } from '@omadia/plugin-api';
+import type { PluginContext } from '@idaria/plugin-api';
 
 export interface AnthropicPluginHandle {
   close(): Promise<void>;
