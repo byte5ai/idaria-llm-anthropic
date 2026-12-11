@@ -2,13 +2,13 @@ schema_version: "1"
 
 identity:
   id: "@idaria/plugin-llm-anthropic"
-  name: "Anthropic (Claude) LLM Provider"
+  name: "Anthropic (Claude) Model Provider"
   version: "0.5.0"
   # Model plugin (kind `model`): only the kernel's model gateway calls it. The provider
   # is contributed declaratively via the `llm_provider` block below.
   kind: "model"
   domain: "llm.provider.anthropic"
-  description: "Macht Anthropic (Claude) als admin-wählbaren LLM-Provider in idaria verfügbar — über die native Anthropic-Messages-API. Deklarativer Provider — wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code."
+  description: "Macht Anthropic (Claude) als vom Administrator wählbaren Modell-Provider in idaria verfügbar — über die native Anthropic-Messages-API. Deklarativer Provider — wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code."
   authors:
     - name: "byte5 GmbH"
       email: "info@idaria.ai"
@@ -27,12 +27,12 @@ compat:
 lifecycle:
   entry: "dist/plugin.js"
 
-# Declarative LLM-provider contribution. The kernel reads this block at
+# Declarative model-provider contribution. The kernel reads this block at
 # manifest-load (before any plugin activates) and registers Anthropic into the
 # LlmProviderCatalog + the dynamic model overlay. The API key is set centrally
 # on the admin Providers page (vault key `provider:anthropic/api_key`), exactly
 # like the built-in OpenAI provider — NOT via per-plugin setup secrets, because
-# the orchestrator reads the key from its own (shared) vault scope.
+# the agent runtime reads the key from its own (shared) vault scope.
 #
 # wire_format is "anthropic": Claude speaks the native Anthropic Messages API,
 # NOT an OpenAI-compatible Chat Completions endpoint. There are no OpenAI-style
@@ -49,7 +49,7 @@ llm_provider:
       - "^claude-"
     # Mythos: access-program only. Fable is offered — its one breaking request
     # difference (forced tool_choice -> 400, shared with Opus 5.5) is degraded
-    # to `auto` in the core Anthropic adapter (idaria #1157). claude-3-* /
+    # to `auto` in the kernel's Anthropic adapter (idaria #1157). claude-3-* /
     # claude-2* / claude-instant: retired families.
     exclude:
       - "mythos"
@@ -100,7 +100,7 @@ llm_provider:
       aliases: ["opus"]
       # Declared only where the vendor documents the knob; Haiku uses
       # `budget_tokens` instead. Mirrors the bundled built-in descriptor in
-      # the idaria core repo (middleware/src/platform/builtinLlmProviders.ts).
+      # the idaria kernel repo (middleware/src/platform/builtinLlmProviders.ts).
       effort_levels: ["low", "medium", "high", "xhigh"]
       effort_default: "high"
     - id: "anthropic:claude-sonnet-5"
@@ -134,9 +134,9 @@ setup:
 playbook:
   when_to_use: |
     Installiere diesen Provider, um Anthropic-Modelle (Claude Opus / Sonnet /
-    Haiku) als Orchestrator-/Sub-Agent-/Verifier-LLM auszuwählen. Nach der
+    Haiku) als Modell für Agenten, Helfer oder die Faktenprüfung auszuwählen. Nach der
     Installation den API-Key auf der Admin-Providers-Seite hinterlegen und
-    Anthropic dem gewünschten Plugin (z.B. Orchestrator) zuweisen.
+    Anthropic dem gewünschten Plugin (z.B. der Agentenlaufzeit) zuweisen.
 
 permissions:
   memory:
@@ -148,7 +148,7 @@ permissions:
   network:
     outbound:
       - "api.anthropic.com"
-      # Operator-configured base URL (proxy/gateway/remote); the kernel allows its host.
+      # Administrator-configured base URL (proxy/gateway/remote); the kernel allows its host.
       - "$config.anthropic_base_url"
   filesystem:
     scratch: false
