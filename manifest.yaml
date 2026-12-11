@@ -30,8 +30,8 @@ lifecycle:
 # Declarative model-provider contribution. The kernel reads this block at
 # manifest-load (before any plugin activates) and registers Anthropic into the
 # LlmProviderCatalog + the dynamic model overlay. The API key is set centrally
-# on the admin Providers page (vault key `provider:anthropic/api_key`), exactly
-# like the built-in OpenAI provider — NOT via per-plugin setup secrets, because
+# on the Providers page of idaria Admin (vault key `provider:anthropic/api_key`),
+# exactly like the built-in OpenAI provider — NOT via per-plugin setup secrets, because
 # the agent runtime reads the key from its own (shared) vault scope.
 #
 # wire_format is "anthropic": Claude speaks the native Anthropic Messages API,
@@ -135,7 +135,7 @@ playbook:
   when_to_use: |
     Installiere diesen Provider, um Anthropic-Modelle (Claude Opus / Sonnet /
     Haiku) als Modell für Agenten, Helfer oder die Faktenprüfung auszuwählen. Nach der
-    Installation den API-Key auf der Admin-Providers-Seite hinterlegen und
+    Installation den API-Key auf der Providers-Seite in idaria Admin hinterlegen und
     Anthropic dem gewünschten Plugin (z.B. der Agentenlaufzeit) zuweisen.
 
 permissions:
