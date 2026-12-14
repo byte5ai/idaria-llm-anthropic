@@ -101,7 +101,7 @@ llm_provider:
       aliases: ["opus"]
       # Declared only where the vendor documents the knob; Haiku uses
       # `budget_tokens` instead. Mirrors the bundled built-in descriptor in
-      # the idaria kernel repo (middleware/src/platform/builtinLlmProviders.ts).
+      # the idaria kernel repo (kernel/src/platform/builtinLlmProviders.ts).
       effort_levels: ["low", "medium", "high", "xhigh"]
       effort_default: "high"
     - id: "anthropic:claude-sonnet-5"
@@ -137,7 +137,7 @@ playbook:
     Installiere diesen Provider, um Anthropic-Modelle (Claude Opus / Sonnet /
     Haiku) als Modell für Agenten, Helfer oder die Faktenprüfung auszuwählen. Nach der
     Installation den API-Key auf der Providers-Seite in idaria Admin hinterlegen und
-    Anthropic dem gewünschten Plugin (z.B. der Agentenlaufzeit) zuweisen.
+    Anthropic samt Modell einem Agenten, einem Helfer oder der Faktenprüfung zuweisen.
 
 permissions:
   memory:
